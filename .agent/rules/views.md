@@ -1,7 +1,7 @@
 ---
-paths:
-  - "lib/features/**/views/**"
-  - "lib/core/widgets/**"
+trigger: glob
+globs: "lib/features/**/views/**, lib/core/widgets/**"
+description: Views & UI Rules
 ---
 # Views & UI Rules
 

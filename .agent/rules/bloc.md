@@ -1,6 +1,7 @@
 ---
-paths:
-  - "lib/features/**/controllers/**"
+trigger: glob
+globs: "lib/features/**/controllers/**"
+description: BLoC Rules
 ---
 # BLoC Rules
 

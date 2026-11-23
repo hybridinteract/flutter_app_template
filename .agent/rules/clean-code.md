@@ -1,7 +1,7 @@
 ---
-paths:
-  - "lib/**"
-  - "test/**"
+trigger: glob
+globs: "lib/**, test/**"
+description: Clean Code & Reuse Rules
 ---
 # Clean Code & Reuse Rules
 

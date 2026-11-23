@@ -72,6 +72,11 @@ New Feature Checklist (master prompt: docs/PROMPT_TEMPLATE.md):
 9. Minimum tests per .claude/rules/testing.md (BLoC main event; repository, models and forms only where they hold logic; none for UI-only changes).
 10. code-quality-check passes (format, analyze, test, architecture audit).
 
+Working agreements (every agent on this repo):
+1. Work one portion at a time: check, fix, run the checks, report what changed and what was left as is, then stop until the user says "proceed".
+2. Never commit or push until the user says okay. List the files first, including changes made before the session. Commit messages carry no AI attribution, icon or co-author line.
+3. Report outcomes as they are: say what was verified (analyze, tests, the real API) and what was not (not run on a device).
+
 Anti-Patterns:
 1. API call inside a view or BLoC.
 2. BLoC importing BuildContext, widgets, navigation or getIt.

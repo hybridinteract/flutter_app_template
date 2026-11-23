@@ -1,6 +1,7 @@
 ---
-paths:
-  - "lib/**"
+trigger: glob
+globs: "lib/**"
+description: Layering & Module Rules
 ---
 # Layering & Module Rules
 

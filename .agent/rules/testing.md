@@ -1,6 +1,7 @@
 ---
-paths:
-  - "test/**"
+trigger: glob
+globs: "test/**"
+description: Testing Rules
 ---
 # Testing Rules
 

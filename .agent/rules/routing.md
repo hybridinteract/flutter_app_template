@@ -1,8 +1,7 @@
 ---
-paths:
-  - "lib/app/app_router.dart"
-  - "lib/core/routes/**"
-  - "lib/features/**/*_routes.dart"
+trigger: glob
+globs: "lib/app/app_router.dart, lib/core/routes/**, lib/features/**/*_routes.dart"
+description: Routing Rules
 ---
 # Routing Rules
 

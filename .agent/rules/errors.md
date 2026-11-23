@@ -1,7 +1,7 @@
 ---
-paths:
-  - "lib/features/**/repositories/**"
-  - "lib/core/error/**"
+trigger: glob
+globs: "lib/features/**/repositories/**, lib/core/error/**"
+description: Error Handling Rules
 ---
 # Error Handling Rules
 
