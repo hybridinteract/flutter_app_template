@@ -1,8 +1,7 @@
 ---
-paths:
-  - "lib/app/injection_container.dart"
-  - "lib/core/di/**"
-  - "lib/features/**/*_routes.dart"
+trigger: glob
+globs: "lib/app/injection_container.dart, lib/core/di/**, lib/features/**/*_routes.dart"
+description: Dependency Injection Rules
 ---
 # Dependency Injection Rules
 

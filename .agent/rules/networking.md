@@ -1,8 +1,7 @@
 ---
-paths:
-  - "lib/features/**/services/**"
-  - "lib/core/network/**"
-  - "lib/core/session/**"
+trigger: glob
+globs: "lib/features/**/services/**, lib/core/network/**, lib/core/session/**"
+description: Networking Rules
 ---
 # Networking Rules
 

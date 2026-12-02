@@ -1,6 +1,7 @@
 ---
-paths:
-  - "lib/**"
+trigger: glob
+globs: "lib/**"
+description: Layering & Module Rules
 ---
 # Layering & Module Rules
 
@@ -8,6 +9,10 @@ paths:
 - `lib/app/`: composition root only (`app.dart`, `app_router.dart`, `injection_container.dart`). It may import any feature.
 - `lib/core/`: shared, feature-agnostic code. It never imports `lib/features/` or `lib/app/`.
 - `lib/features/<feature>/`: one folder per feature with `models/`, `services/`, `repositories/`, `controllers/`, `views/` (+ `views/widgets/`) and `<feature>_routes.dart`. Only create the sub-folders a feature needs (a static screen may have only `views/`).
+
+## Naming features
+- A feature folder says who uses it. Code shared by several user types or portals lives in `<group>_common/` (next to the per-type folders, e.g. `seller_common/` beside `seller_retail/` and `seller_wholesale/`), never a generic name like `catalog` or `shared_stuff`.
+- Renames, moves and new top-level folders: propose the name and the full old → new mapping first, and act only after the user approves.
 
 ## Flow
 - View → BLoC → Repository → Service → API. No layer skips another.

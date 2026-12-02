@@ -18,6 +18,15 @@
     "placeholders": { "path": { "type": "String" } }
   },
   "errorBackToHome": "Back to Home",
+  "errorNetwork": "No internet connection. Please check your network.",
+  "errorSessionExpired": "Session expired. Please log in again.",
+  "errorForbidden": "You do not have permission to perform this action.",
+  "errorNotFound": "The requested data was not found.",
+  "errorValidation": "Please check the information entered and try again.",
+  "errorConflict": "This conflicts with existing data. Please refresh and try again.",
+  "errorRateLimit": "Too many requests. Please wait a moment and try again.",
+  "errorServer": "Server error. Our team has been notified.",
+  "errorServiceUnavailable": "Service is temporarily unavailable. Please try again soon.",
 
   "validationRequired": "This field is required.",
   "validationEmailRequired": "Email is required.",
@@ -69,6 +78,11 @@
   "authNoCode": "Didn't get the code? ",
   "authResendCode": "Resend Code",
   "authCodeResent": "A new code is on its way.",
+  "authLoginFailed": "Login failed. Please try again.",
+  "authRegisterFailed": "Registration failed. Please try again.",
+  "authVerifyFailed": "Verification failed. Please try again.",
+  "authResendFailed": "Could not send a new code. Please try again.",
+  "authEmailNotVerified": "Email not verified. Check your inbox for the code.",
 
   "homeTitle": "Home",
   "homeLogout": "Logout",

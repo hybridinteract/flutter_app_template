@@ -65,7 +65,7 @@
 ## ADR-013: Localization with gen-l10n
 - **Date**: 17 November 2026
 - **Context**: About 60 user-facing strings were hardcoded in views, core widgets and the router, breaking rule 10, and the settings screen already offers a language option.
-- **Decision**: Use Flutter's official gen-l10n. All UI text lives in `lib/core/l10n/arb/app_en.arb` (keys prefixed by feature); views read `context.l10n.key`. `Validators` stay pure Dart with English defaults and accept localized messages. `Failure` messages stay English in core; views can map `failure.code` to l10n keys when an app needs localized errors.
+- **Decision**: Use Flutter's official gen-l10n. All UI text lives in `lib/core/l10n/arb/app_en.arb` (keys prefixed by feature); views read `context.l10n.key`. `Validators` stay pure Dart with English defaults and accept localized messages. `Failure` messages stay English in core (see ADR-018 for how errors reach the screen).
 - **Consequences**: Adding a language is one ARB file and no code changes. Widget tests must register the localization delegates. Generated files are committed and checked by `/code-quality-check`.
 
 ## ADR-014: Generated Code Is Never Hand-Edited
@@ -93,3 +93,15 @@
 - **Decision**: `tool/new_app.dart` does the rename deterministically (validated input, dry run, refuses to run twice); the `/new-app <name>` skill wraps it with pre-flight checks, one confirmation, regeneration, the full quality check and a fresh git history. The org is fixed to `com.hybridinteractive`; the iOS bundle id camelCases names with underscores. `check_architecture.dart` reads the package name from `pubspec.yaml`. The generator deletes itself from the new app.
 - **Consequences**: A new app is one command and always passes `/code-quality-check` from its first commit. Changes to the template's identity (a new file that names `app_template`) are picked up automatically by the generic replacement.
 <!-- new-app:end -->
+
+## ADR-018: Errors Reach the Screen as a Failure, Localized in the View
+- **Date**: 2 December 2026
+- **Context**: `AuthBloc` emitted English strings (`'Login failed. Please try again.'`) and screens showed `Failure.message`, which is English or the server's text with no way to tell them apart. A second language would still show English errors, and every new feature copied the pattern.
+- **Decision**: `AppException` and `Failure` carry `serverMessage` (the text the backend wrote for users, null otherwise); `message` stays English for logs. Failure states hold the `Failure`, never text. Views call `l10n.failureMessage(failure, fallback: ...)` (`core/l10n/failure_message.dart`): server text, else ARB text per failure type, else the screen's fallback.
+- **Consequences**: No user-facing English in BLoCs or core. Timeouts and connection errors now share one message (`errorNetwork`). A new failure type with its own wording needs an ARB key and a case in the helper.
+
+## ADR-019: The Architecture Check Audits View Code
+- **Date**: 2 December 2026
+- **Context**: Agents (Claude Code and Antigravity) kept writing raw sizes, colors, durations and strings in views; the rules said not to, but nothing failed.
+- **Decision**: `tool/check_architecture.dart` runs `tool/src/view_checks.dart` on `lib/features/**/views/` and `lib/core/widgets/`: raw sizes (by argument or name suffix), offsets on `AppDimensions`, per-size ternaries, screen-width cutoffs, `Color`/`Colors`, `Duration` literals, and letter-bearing strings in text slots. Sizes live in `AppDimensions` (with per-feature sections), cutoffs in `ScreenBreakpoints`, motion in `AppDurations`.
+- **Consequences**: The rules in views.md are enforced on every quality check. The checks are regex-based: a false positive is fixed in the checker, never by bending the code.

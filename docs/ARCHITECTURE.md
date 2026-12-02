@@ -57,7 +57,7 @@ lib/
 │   ├── services/                 # CrashReportingService
 │   ├── session/                  # SessionExpiryNotifier
 │   ├── storage/                  # LocalStorage (prefs), SecureStorage (tokens)
-│   ├── theme/                    # AppTheme, AppColors, AppTextStyles, AppDimensions
+│   ├── theme/                    # AppTheme, AppColors, AppTextStyles, AppDimensions, AppDurations
 │   ├── utils/                    # Validators, Formatters, DateUtils, Helpers, AppBlocObserver, registerAssetLicenses
 │   └── widgets/                  # AppButton, AppTextField, AppLoader, AppErrorWidget, AppEmptyWidget, AppNetworkImage, AppSvg, AppLottie, AppPaginatedList, AppConfirmDialog
 ├── features/
@@ -78,7 +78,7 @@ assets/                           # Bundled files; paths only through AppAssets,
 └── fonts/                        # Font files + OFL license, declared under fonts: (AppTextStyles.fontFamily, AppAssets.licenses)
 
 test/                             # Mirrors lib/ (test/core/..., test/features/<feature>/...); shared fakes in test/helpers/
-tool/                             # check_architecture.dart, sync_agent_config.dart, new_app.dart
+tool/                             # check_architecture.dart (+ src/view_checks.dart), sync_agent_config.dart, new_app.dart
 ```
 
 ### Inside a feature
@@ -98,7 +98,7 @@ tool/                             # check_architecture.dart, sync_agent_config.d
 The rules are written once and enforced in three places:
 - **Layer rules and anti-patterns**: `CLAUDE.md`.
 - **Detailed, path-scoped rules**: `.claude/rules/` (`layering`, `bloc`, `views`, `routing`, `networking`, `errors`, `models`, `di`, `testing`).
-- **Automated import audit**: `dart run tool/check_architecture.dart` (part of `/code-quality-check`).
+- **Automated audit**: `dart run tool/check_architecture.dart` (part of `/code-quality-check`): import boundaries, file size, network images, and in views and `core/widgets/` raw sizes, colors, durations and text (views.md; `tool/src/view_checks.dart`).
 
 ### Cross-feature dependencies
 Features never import each other. The single exception is the session: `auth` exposes `features/auth/auth.dart` (`AuthBloc`, auth events and states, `UserModel`, `PermissionGuard`, permission helpers), which any feature may import. Navigation between features uses `RouteNames` constants, never screen imports.
@@ -126,11 +126,12 @@ AuthBloc: SessionExpired ──► clearSession() ──► AuthUnauthenticated 
 ```
 
 ### Errors
-`DioException` ──► `mapDioExceptionToAppException` (`core/network/api_exception.dart`) ──► `mapExceptionToFailure` (`core/error/failure.dart`) ──► repository throws `Failure` ──► BLoC emits `XFailure(failure.message)` ──► view shows `AppErrorWidget` or a snackbar. Technical text stays in `details` and crash logs.
+`DioException` ──► `mapDioExceptionToAppException` (`core/network/api_exception.dart`) ──► `mapExceptionToFailure` (`core/error/failure.dart`) ──► repository throws `Failure` ──► BLoC emits `XFailure(failure: failure)` ──► view shows `l10n.failureMessage(failure, fallback: ...)` (the backend's `serverMessage`, else ARB text for the failure type) in `AppErrorWidget` or a snackbar. `Failure.message` is English for logs; technical text stays in `details` and crash logs.
 
 ---
 
 ## 5. Responsive Breakpoints
+- **Compact phone**: < 360 (`ScreenBreakpoints.isCompact`; still mobile, tighter tiles and artwork)
 - **Mobile**: < 600
 - **Tablet**: 600 – 1023
 - **Desktop**: >= 1024

@@ -59,7 +59,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         emit(const AuthUnauthenticated());
       }
     } on Failure catch (failure) {
-      emit(AuthFailure(message: failure.message));
+      emit(AuthFailure(step: AuthStep.checkStatus, failure: failure));
     } catch (_) {
       emit(const AuthUnauthenticated());
     }
@@ -81,13 +81,13 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         AuthVerificationRequired(
           email: failure.email,
           devCode: failure.challenge.devCode,
-          message: failure.message,
+          message: failure.serverMessage,
         ),
       );
     } on Failure catch (failure) {
-      emit(AuthFailure(message: failure.message));
-    } catch (e) {
-      emit(const AuthFailure(message: 'Login failed. Please try again.'));
+      emit(AuthFailure(step: AuthStep.login, failure: failure));
+    } catch (_) {
+      emit(const AuthFailure(step: AuthStep.login));
     }
   }
 
@@ -111,11 +111,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         ),
       );
     } on Failure catch (failure) {
-      emit(AuthFailure(message: failure.message));
-    } catch (e) {
-      emit(
-        const AuthFailure(message: 'Registration failed. Please try again.'),
-      );
+      emit(AuthFailure(step: AuthStep.register, failure: failure));
+    } catch (_) {
+      emit(const AuthFailure(step: AuthStep.register));
     }
   }
 
@@ -131,11 +129,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       );
       emit(AuthSuccess(user: user));
     } on Failure catch (failure) {
-      emit(AuthFailure(message: failure.message));
-    } catch (e) {
-      emit(
-        const AuthFailure(message: 'Verification failed. Please try again.'),
-      );
+      emit(AuthFailure(step: AuthStep.verify, failure: failure));
+    } catch (_) {
+      emit(const AuthFailure(step: AuthStep.verify));
     }
   }
 
@@ -155,13 +151,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
         ),
       );
     } on Failure catch (failure) {
-      emit(AuthFailure(message: failure.message));
-    } catch (e) {
-      emit(
-        const AuthFailure(
-          message: 'Could not send a new code. Please try again.',
-        ),
-      );
+      emit(AuthFailure(step: AuthStep.resend, failure: failure));
+    } catch (_) {
+      emit(const AuthFailure(step: AuthStep.resend));
     }
   }
 
@@ -174,7 +166,7 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
       await _authRepository.logout();
       emit(const AuthUnauthenticated());
     } on Failure catch (failure) {
-      emit(AuthFailure(message: failure.message));
+      emit(AuthFailure(step: AuthStep.logout, failure: failure));
     } catch (_) {
       emit(const AuthUnauthenticated());
     }

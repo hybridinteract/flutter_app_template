@@ -55,7 +55,11 @@ class AppEmptyWidget extends StatelessWidget {
             ],
             if (actionText != null && onAction != null) ...[
               const SizedBox(height: AppDimensions.spacingLg),
-              AppButton(text: actionText!, onPressed: onAction, width: 160),
+              AppButton(
+                text: actionText!,
+                onPressed: onAction,
+                width: AppDimensions.stateActionButtonWidth,
+              ),
             ],
           ],
         ),

@@ -16,6 +16,7 @@ class EmailNotVerifiedFailure extends Failure {
     super.message = 'Email not verified. Check your inbox for the code.',
     super.statusCode = 403,
     super.code = 'EMAIL_NOT_VERIFIED',
+    super.serverMessage,
   });
 
   final String email;

@@ -67,6 +67,7 @@ void main() {
         badResponse(422, {'message': 'Email is already registered.'}),
       );
       expect(failure.message, 'Email is already registered.');
+      expect(failure.serverMessage, 'Email is already registered.');
     });
 
     test('reads the FastAPI `detail` string as the message', () {
@@ -128,6 +129,7 @@ void main() {
       final failure = mapExceptionToFailure(error);
       expect(failure, isA<UnexpectedFailure>());
       expect(failure.message, isNot(contains('raw technical detail')));
+      expect(failure.serverMessage, isNull);
     });
 
     test('never exposes raw exception text for unknown errors', () {

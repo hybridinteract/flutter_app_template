@@ -39,7 +39,9 @@ class HomeScreen extends StatelessWidget {
               padding: const EdgeInsets.all(AppDimensions.spacingLg),
               child: Center(
                 child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 800),
+                  constraints: const BoxConstraints(
+                    maxWidth: AppDimensions.homeContentMaxWidth,
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -60,14 +62,15 @@ class HomeScreen extends StatelessWidget {
                           child: Row(
                             children: [
                               CircleAvatar(
-                                radius: 30,
+                                radius: AppDimensions.homeAvatarRadius,
                                 backgroundColor: theme.colorScheme.primary,
                                 child: Text(
-                                  userName.isNotEmpty
-                                      ? userName[0].toUpperCase()
-                                      : 'U',
+                                  (userName.isNotEmpty
+                                          ? userName
+                                          : l10n.homeDefaultUserName)[0]
+                                      .toUpperCase(),
                                   style: TextStyle(
-                                    fontSize: 24,
+                                    fontSize: AppDimensions.homeAvatarFontSize,
                                     color: theme.colorScheme.onPrimary,
                                     fontWeight: FontWeight.bold,
                                   ),

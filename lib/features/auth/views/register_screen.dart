@@ -73,7 +73,11 @@ class _RegisterScreenState extends State<RegisterScreen> {
   void _onStateChanged(BuildContext context, AuthState state) {
     if (!context.isCurrentRoute) return;
     if (state is AuthFailure) {
-      context.showSnackBar(state.message, isError: true);
+      final l10n = context.l10n;
+      context.showSnackBar(
+        l10n.failureMessage(state.failure, fallback: l10n.authRegisterFailed),
+        isError: true,
+      );
     } else if (state is AuthVerificationRequired) {
       context.push(RouteNames.verifyEmailPath(state.email));
     }
@@ -91,7 +95,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(AppDimensions.spacingLg),
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 480),
+              constraints: const BoxConstraints(
+                maxWidth: AppDimensions.authFormMaxWidth,
+              ),
               child: BlocConsumer<AuthBloc, AuthState>(
                 listener: _onStateChanged,
                 builder: (context, state) {

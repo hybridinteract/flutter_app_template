@@ -1,6 +1,7 @@
 ---
-paths:
-  - "lib/features/**/models/**"
+trigger: glob
+globs: "lib/features/**/models/**"
+description: Model Rules
 ---
 # Model Rules
 

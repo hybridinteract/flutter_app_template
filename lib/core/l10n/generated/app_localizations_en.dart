@@ -51,6 +51,39 @@ class AppLocalizationsEn extends AppLocalizations {
   String get errorBackToHome => 'Back to Home';
 
   @override
+  String get errorNetwork =>
+      'No internet connection. Please check your network.';
+
+  @override
+  String get errorSessionExpired => 'Session expired. Please log in again.';
+
+  @override
+  String get errorForbidden =>
+      'You do not have permission to perform this action.';
+
+  @override
+  String get errorNotFound => 'The requested data was not found.';
+
+  @override
+  String get errorValidation =>
+      'Please check the information entered and try again.';
+
+  @override
+  String get errorConflict =>
+      'This conflicts with existing data. Please refresh and try again.';
+
+  @override
+  String get errorRateLimit =>
+      'Too many requests. Please wait a moment and try again.';
+
+  @override
+  String get errorServer => 'Server error. Our team has been notified.';
+
+  @override
+  String get errorServiceUnavailable =>
+      'Service is temporarily unavailable. Please try again soon.';
+
+  @override
   String get validationRequired => 'This field is required.';
 
   @override
@@ -170,6 +203,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get authCodeResent => 'A new code is on its way.';
+
+  @override
+  String get authLoginFailed => 'Login failed. Please try again.';
+
+  @override
+  String get authRegisterFailed => 'Registration failed. Please try again.';
+
+  @override
+  String get authVerifyFailed => 'Verification failed. Please try again.';
+
+  @override
+  String get authResendFailed => 'Could not send a new code. Please try again.';
+
+  @override
+  String get authEmailNotVerified =>
+      'Email not verified. Check your inbox for the code.';
 
   @override
   String get homeTitle => 'Home';

@@ -1,9 +1,13 @@
-// Enforces the import boundaries described in .claude/rules/layering.md and
-// the code rules in .claude/rules/performance.md that a linter cannot see.
+// Enforces the import boundaries described in .claude/rules/layering.md, the
+// code rules in .claude/rules/performance.md that a linter cannot see, and
+// the view rules in .claude/rules/views.md (no raw sizes, colors, durations or
+// user-facing text in views or core/widgets; see tool/src/view_checks.dart).
 //
 // Usage: dart run tool/check_architecture.dart
 // Exits with code 1 and lists every violation when a rule is broken.
 import 'dart:io';
+
+import 'src/view_checks.dart';
 
 /// `package:<name>/`, read from pubspec.yaml so a renamed app needs no edit.
 final _package = 'package:${_packageName()}/';
@@ -62,6 +66,12 @@ void main() {
         'lib/$source  has ${lines.length} lines (max $_maxFileLines); '
         'split it into smaller widgets or classes',
       );
+    }
+
+    if (isViewCode(source)) {
+      for (final (line, message) in viewViolations(lines)) {
+        violations.add('lib/$source:$line  $message');
+      }
     }
 
     for (var i = 0; i < lines.length; i++) {

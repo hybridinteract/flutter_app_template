@@ -36,8 +36,8 @@ Layer Rules:
 6. Raw exceptions never reach the UI.
 7. Every dependency is registered in lib/app/injection_container.dart.
 8. Features do not import each other; the only shared feature API is features/auth/auth.dart. Other shared code goes in core/.
-9. core/ holds no feature-specific code.
-10. Constants, colors and dimensions come from core/; user-facing text comes from core/l10n (ARB) via context.l10n. Nothing inline.
+9. core/ holds no feature-specific code. One exception: AppDimensions keeps a section per feature, so every size stays on one scale.
+10. Constants, colors, dimensions and durations come from core/; user-facing text comes from core/l10n (ARB) via context.l10n. Nothing inline.
 
 Detailed rules (auto-loaded by path):
 - Layering & modules: .agent/rules/layering.md
@@ -73,13 +73,18 @@ New Feature Checklist (master prompt: docs/PROMPT_TEMPLATE.md):
 9. Minimum tests per .agent/rules/testing.md (BLoC main event; repository, models and forms only where they hold logic; none for UI-only changes).
 10. code-quality-check passes (format, analyze, test, architecture audit).
 
+Working agreements (every agent on this repo):
+1. Work one portion at a time: check, fix, run the checks, report what changed and what was left as is, then stop until the user says "proceed".
+2. Never commit or push until the user says okay. List the files first, including changes made before the session. Commit messages carry no AI attribution, icon or co-author line.
+3. Report outcomes as they are: say what was verified (analyze, tests, the real API) and what was not (not run on a device).
+
 Anti-Patterns:
 1. API call inside a view or BLoC.
 2. BLoC importing BuildContext, widgets, navigation or getIt.
 3. Repository without a contract, or a view talking to a repository directly.
 4. Raw exception text (`e.toString()`, Dio messages) shown to users.
 5. Empty catch blocks.
-6. Hardcoded URLs, colors, user-facing text, keys or dimensions.
+6. Hardcoded URLs, colors, user-facing text, keys, dimensions or durations.
 7. Tokens or passwords in SharedPreferences or logs.
 8. A feature importing another feature's files (anything but features/auth/auth.dart).
 9. Dependency created manually instead of through GetIt, or getIt used outside main.dart, lib/app/ and *_routes.dart.

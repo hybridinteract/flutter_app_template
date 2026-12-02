@@ -199,7 +199,7 @@ lib/
 └── main.dart
 assets/                      # images, brand, icons, svg, animations, fonts (docs/ARCHITECTURE.md)
 test/                        # mirrors lib/
-tool/                        # check_architecture.dart, sync_agent_config.dart, new_app.dart
+tool/                        # check_architecture.dart (+ src/view_checks.dart), sync_agent_config.dart, new_app.dart
 ```
 
 Full standard: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · decisions: [`docs/DECISIONS.md`](docs/DECISIONS.md)
@@ -228,7 +228,7 @@ flutter test test/features/auth/
 ```bash
 dart format .                                            # format
 flutter analyze --fatal-infos                            # static analysis
-dart run tool/check_architecture.dart                    # import-boundary audit
+dart run tool/check_architecture.dart                    # imports, file size, raw sizes/colors/text in views
 dart run build_runner build                              # code generation
 dart run tool/sync_agent_config.dart --check             # agent config (.agent/, GEMINI.md) in sync
 ```

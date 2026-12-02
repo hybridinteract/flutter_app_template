@@ -1,6 +1,7 @@
 ---
-paths:
-  - "lib/**"
+trigger: glob
+globs: "lib/**"
+description: Performance & Memory Rules
 ---
 # Performance & Memory Rules
 

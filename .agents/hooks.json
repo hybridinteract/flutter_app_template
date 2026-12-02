@@ -1,12 +1,8 @@
 {
-  "attribution": {
-    "commit": "",
-    "pr": ""
-  },
-  "hooks": {
+  "project": {
     "PostToolUse": [
       {
-        "matcher": "Edit|Write",
+        "matcher": "replace_file_content|multi_replace_file_content|write_to_file",
         "hooks": [
           {
             "type": "command",
