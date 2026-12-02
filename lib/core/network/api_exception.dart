@@ -26,9 +26,8 @@ AppException mapDioExceptionToAppException(DioException error) {
     case DioExceptionType.badResponse:
       final statusCode = error.response?.statusCode;
       final responseData = error.response?.data;
-      final message =
-          extractServerMessage(responseData) ??
-          'Received invalid response from server.';
+      final serverMessage = extractServerMessage(responseData);
+      final message = serverMessage ?? 'Received invalid response from server.';
 
       switch (statusCode) {
         case 400:
@@ -38,6 +37,7 @@ AppException mapDioExceptionToAppException(DioException error) {
                 : 'Bad request. Please check your input.',
             statusCode: 400,
             details: responseData,
+            serverMessage: serverMessage,
             fieldErrors: extractFieldErrors(responseData),
           );
         case 401:
@@ -47,6 +47,7 @@ AppException mapDioExceptionToAppException(DioException error) {
                 : 'Session expired. Please log in again.',
             statusCode: 401,
             details: responseData,
+            serverMessage: serverMessage,
           );
         case 403:
           return ForbiddenException(
@@ -55,6 +56,7 @@ AppException mapDioExceptionToAppException(DioException error) {
                 : 'You do not have permission to perform this action.',
             statusCode: 403,
             details: responseData,
+            serverMessage: serverMessage,
           );
         case 404:
           return NotFoundException(
@@ -63,12 +65,14 @@ AppException mapDioExceptionToAppException(DioException error) {
                 : 'Requested resource was not found.',
             statusCode: 404,
             details: responseData,
+            serverMessage: serverMessage,
           );
         case 409:
           return ConflictException(
             message: message.isNotEmpty ? message : 'This conflicts with existing data. Please refresh and try again.',
             statusCode: 409,
             details: responseData,
+            serverMessage: serverMessage,
           );
         case 422:
           return ValidationException(
@@ -77,6 +81,7 @@ AppException mapDioExceptionToAppException(DioException error) {
                 : 'Validation failed. Please verify your data.',
             statusCode: 422,
             details: responseData,
+            serverMessage: serverMessage,
             fieldErrors: extractFieldErrors(responseData),
           );
         case 429:
@@ -86,6 +91,7 @@ AppException mapDioExceptionToAppException(DioException error) {
                 : 'Too many requests. Please wait a moment.',
             statusCode: 429,
             details: responseData,
+            serverMessage: serverMessage,
           );
         case 500:
           return ServerException(
@@ -107,6 +113,7 @@ AppException mapDioExceptionToAppException(DioException error) {
                 : 'Server responded with error ($statusCode).',
             statusCode: statusCode,
             details: responseData,
+            serverMessage: serverMessage,
           );
       }
 

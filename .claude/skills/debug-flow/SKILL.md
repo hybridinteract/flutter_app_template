@@ -12,7 +12,7 @@ Reproduce first, then fix at the layer that owns the problem, then, if the bug w
   1. `.env`: `BASE_URL` set (no trailing slash) and the app run with `--dart-define-from-file=.env`.
   2. Debug console: `--> METHOD URI` / `<-- STATUS URI` logs from `ApiInterceptor` (needs `ENABLE_LOGGING=true` and debug mode).
   3. Error mapping: status → `AppException` in `core/network/api_exception.dart`, → `Failure` in `core/error/failure.dart`.
-  4. Wrong message on screen? The repository must `throw mapExceptionToFailure(e)`; the BLoC must emit `failure.message`.
+  4. Wrong message on screen? The repository must `throw mapExceptionToFailure(e)`; the BLoC must put the `Failure` in its state, and the view must show `l10n.failureMessage(...)` (errors.md).
 
 ## 2. Token refresh & session expiry
 - **Symptoms**: 401 loops, several refresh calls, user stuck on a screen after the token expired.

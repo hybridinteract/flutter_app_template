@@ -6,7 +6,7 @@ class AppLoader extends StatelessWidget {
   const AppLoader({
     super.key,
     this.color,
-    this.strokeWidth = 3.0,
+    this.strokeWidth = AppDimensions.loaderStrokeWidth,
     this.size,
     this.message,
   });

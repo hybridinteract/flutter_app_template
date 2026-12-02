@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 
 import 'generated/app_localizations.dart';
 
+export 'failure_message.dart';
 export 'generated/app_localizations.dart';
 
 /// Localization delegates for every `MaterialApp` (the app and widget tests).

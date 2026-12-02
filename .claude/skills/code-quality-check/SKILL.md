@@ -29,7 +29,7 @@ Run before committing or opening a PR. Every step must pass; this is the only ga
    ```bash
    dart run tool/check_architecture.dart
    ```
-   Checks: `core/` imports no feature or `app/`; features import other features only via `features/auth/auth.dart`; views import no services/repositories/Dio; controllers import no Flutter UI, `go_router`, services, Dio or `getIt`; `getIt` is used only in `main.dart`, `lib/app/` and `*_routes.dart`; no `Image.network` / `NetworkImage` outside `AppNetworkImage`; no file in `lib/` over 400 lines.
+   Checks: `core/` imports no feature or `app/`; features import other features only via `features/auth/auth.dart`; views import no services/repositories/Dio; controllers import no Flutter UI, `go_router`, services, Dio or `getIt`; `getIt` is used only in `main.dart`, `lib/app/` and `*_routes.dart`; no `Image.network` / `NetworkImage` outside `AppNetworkImage`; no file in `lib/` over 400 lines; in views and `core/widgets/`: no raw sizes, size offsets, per-size ternaries or screen-width cutoffs, no raw colors, no `Duration` literals and no hardcoded text (views.md; checks in `tool/src/view_checks.dart`).
 6. **Agent config in sync** (`.agent/` and `GEMINI.md` are generated from `.claude/` and `CLAUDE.md`):
    ```bash
    dart run tool/sync_agent_config.dart --check
@@ -38,6 +38,6 @@ Run before committing or opening a PR. Every step must pass; this is the only ga
 7. **Manual review**:
    - New services, repositories and BLoCs are registered in `lib/app/injection_container.dart`.
    - New feature routes are spread into `lib/app/app_router.dart`.
-   - No hardcoded URLs, colors, sizes, secrets or tokens; no tokens/passwords in logs or `SharedPreferences`.
+   - No hardcoded URLs, secrets or tokens (sizes, colors, durations and view text are checked in step 5); no tokens/passwords in logs or `SharedPreferences`.
    - Every controller, timer, `Debouncer` and subscription a `State` creates is released in `dispose()`; growing lists use a builder or `AppPaginatedList` (performance.md).
    - No widget or helper copied from another feature or from `core/` (clean-code.md).

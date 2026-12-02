@@ -35,4 +35,25 @@ abstract final class AppDimensions {
   static const double elevationLow = 2.0;
   static const double elevationMedium = 4.0;
   static const double elevationHigh = 8.0;
+
+  // Shared widgets (core/widgets)
+  /// Width of the action button under `AppEmptyWidget` and `AppErrorWidget`.
+  static const double stateActionButtonWidth = 160.0;
+
+  /// Default stroke of the `AppLoader` spinner.
+  static const double loaderStrokeWidth = 3.0;
+
+  // Feature: auth
+  /// Widest the login, register and verify-email forms grow on large screens.
+  static const double authFormMaxWidth = 480.0;
+
+  // Feature: home
+  /// Widest the home content grows on large screens.
+  static const double homeContentMaxWidth = 800.0;
+
+  /// Radius of the signed-in user's avatar on the home screen.
+  static const double homeAvatarRadius = 30.0;
+
+  /// Font size of the initial inside the home avatar.
+  static const double homeAvatarFontSize = 24.0;
 }

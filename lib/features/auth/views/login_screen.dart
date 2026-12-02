@@ -56,11 +56,15 @@ class _LoginScreenState extends State<LoginScreen> {
 
   void _onStateChanged(BuildContext context, AuthState state) {
     if (!context.isCurrentRoute) return;
+    final l10n = context.l10n;
     if (state is AuthFailure) {
-      context.showSnackBar(state.message, isError: true);
+      context.showSnackBar(
+        l10n.failureMessage(state.failure, fallback: l10n.authLoginFailed),
+        isError: true,
+      );
     } else if (state is AuthVerificationRequired) {
       // Signed up but never verified: a fresh code was just sent.
-      if (state.message != null) context.showSnackBar(state.message!);
+      context.showSnackBar(state.message ?? l10n.authEmailNotVerified);
       context.push(RouteNames.verifyEmailPath(state.email));
     }
   }
@@ -75,7 +79,9 @@ class _LoginScreenState extends State<LoginScreen> {
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(AppDimensions.spacingLg),
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 480),
+              constraints: const BoxConstraints(
+                maxWidth: AppDimensions.authFormMaxWidth,
+              ),
               child: BlocConsumer<AuthBloc, AuthState>(
                 listener: _onStateChanged,
                 builder: (context, state) {

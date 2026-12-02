@@ -21,7 +21,8 @@ description: Add a new screen or sub-view to an existing feature under lib/featu
 - Read the BLoC with `context.read<XBloc>()`; dispatch the initial load in `initState`.
 - `BlocBuilder` / `BlocListener` / `BlocConsumer` only. No service, repository, Dio or `getIt` usage.
 - Handle loading (`AppLoader`), error (`AppErrorWidget` + retry), empty (`AppEmptyWidget`) and success.
-- Use `AppDimensions`, `context.colorScheme`, `context.textTheme`; no hardcoded colors/sizes; responsive via `ConstrainedBox` / `ResponsiveLayout`.
+- Use `AppDimensions`, `context.colorScheme`, `context.textTheme`; no hardcoded colors/sizes (new sizes and cutoffs: views.md, "Sizes, spacing and breakpoints"); responsive via `ConstrainedBox` / `ResponsiveLayout`.
+- Reference to match (web app, Figma, spec)? Follow views.md, "Design and reference parity", and end with its reference-vs-app table.
 - Text: add keys to `lib/core/l10n/arb/app_en.arb` (prefixed by feature), run `flutter gen-l10n`, use `context.l10n.key`.
 
 ## 4. Register the route

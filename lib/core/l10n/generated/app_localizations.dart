@@ -172,6 +172,60 @@ abstract class AppLocalizations {
   /// **'Back to Home'**
   String get errorBackToHome;
 
+  /// No description provided for @errorNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection. Please check your network.'**
+  String get errorNetwork;
+
+  /// No description provided for @errorSessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Session expired. Please log in again.'**
+  String get errorSessionExpired;
+
+  /// No description provided for @errorForbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have permission to perform this action.'**
+  String get errorForbidden;
+
+  /// No description provided for @errorNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'The requested data was not found.'**
+  String get errorNotFound;
+
+  /// No description provided for @errorValidation.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check the information entered and try again.'**
+  String get errorValidation;
+
+  /// No description provided for @errorConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'This conflicts with existing data. Please refresh and try again.'**
+  String get errorConflict;
+
+  /// No description provided for @errorRateLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many requests. Please wait a moment and try again.'**
+  String get errorRateLimit;
+
+  /// No description provided for @errorServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Server error. Our team has been notified.'**
+  String get errorServer;
+
+  /// No description provided for @errorServiceUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Service is temporarily unavailable. Please try again soon.'**
+  String get errorServiceUnavailable;
+
   /// No description provided for @validationRequired.
   ///
   /// In en, this message translates to:
@@ -393,6 +447,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A new code is on its way.'**
   String get authCodeResent;
+
+  /// No description provided for @authLoginFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Login failed. Please try again.'**
+  String get authLoginFailed;
+
+  /// No description provided for @authRegisterFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration failed. Please try again.'**
+  String get authRegisterFailed;
+
+  /// No description provided for @authVerifyFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Verification failed. Please try again.'**
+  String get authVerifyFailed;
+
+  /// No description provided for @authResendFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not send a new code. Please try again.'**
+  String get authResendFailed;
+
+  /// No description provided for @authEmailNotVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Email not verified. Check your inbox for the code.'**
+  String get authEmailNotVerified;
 
   /// No description provided for @homeTitle.
   ///

@@ -72,7 +72,10 @@ void main() {
       ),
       expect: () => [
         const AuthLoading(),
-        const AuthFailure(message: 'Invalid email or password.'),
+        const AuthFailure(
+          step: AuthStep.login,
+          failure: AuthenticationFailure(message: 'Invalid email or password.'),
+        ),
       ],
     );
 
@@ -93,6 +96,7 @@ void main() {
               devCode: '123456',
             ),
             message: 'Email not verified. Check your inbox for the code.',
+            serverMessage: 'Please verify your email first.',
           ),
         );
         return AuthBloc(mockAuthRepository);
@@ -105,7 +109,7 @@ void main() {
         const AuthVerificationRequired(
           email: 'jane@example.com',
           devCode: '123456',
-          message: 'Email not verified. Check your inbox for the code.',
+          message: 'Please verify your email first.',
         ),
       ],
     );

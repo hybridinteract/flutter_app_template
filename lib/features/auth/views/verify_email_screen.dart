@@ -79,7 +79,14 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
   void _onStateChanged(BuildContext context, AuthState state) {
     if (!context.isCurrentRoute) return;
     if (state is AuthFailure) {
-      context.showSnackBar(state.message, isError: true);
+      final l10n = context.l10n;
+      final fallback = state.step == AuthStep.resend
+          ? l10n.authResendFailed
+          : l10n.authVerifyFailed;
+      context.showSnackBar(
+        l10n.failureMessage(state.failure, fallback: fallback),
+        isError: true,
+      );
     } else if (state is AuthVerificationCodeResent) {
       _prefillDevCode(state);
       context.showSnackBar(context.l10n.authCodeResent);
@@ -97,7 +104,9 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
           child: SingleChildScrollView(
             padding: const EdgeInsets.all(AppDimensions.spacingLg),
             child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 480),
+              constraints: const BoxConstraints(
+                maxWidth: AppDimensions.authFormMaxWidth,
+              ),
               child: BlocConsumer<AuthBloc, AuthState>(
                 listener: _onStateChanged,
                 builder: (context, state) {

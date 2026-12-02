@@ -1,3 +1,4 @@
+import 'package:app_template/core/error/failure.dart';
 import 'package:equatable/equatable.dart';
 
 import '../models/user_model.dart';
@@ -45,7 +46,8 @@ class AuthVerificationRequired extends AuthState {
   /// Present only against a local backend with `AUTH_EXPOSE_DEV_CODES=true`.
   final String? devCode;
 
-  /// Server text to show, e.g. why a login was refused. Null after signup.
+  /// The backend's text, e.g. why a login was refused. Null after signup or
+  /// when the backend sent none (the screen then shows its own ARB text).
   final String? message;
 
   @override
@@ -65,11 +67,20 @@ class AuthVerificationCodeResent extends AuthState {
   List<Object?> get props => [email, devCode];
 }
 
-class AuthFailure extends AuthState {
-  const AuthFailure({required this.message});
+/// The auth action an [AuthFailure] came from, so the screen can pick its
+/// fallback text (the verify screen handles both verify and resend).
+enum AuthStep { checkStatus, login, register, verify, resend, logout }
 
-  final String message;
+/// An auth action failed. Holds the [Failure], never display text: the
+/// screen shows `l10n.failureMessage(failure, fallback: ...)`.
+class AuthFailure extends AuthState {
+  const AuthFailure({required this.step, this.failure});
+
+  final AuthStep step;
+
+  /// Null when the error was not a [Failure] (unexpected).
+  final Failure? failure;
 
   @override
-  List<Object?> get props => [message];
+  List<Object?> get props => [step, failure];
 }

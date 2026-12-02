@@ -66,6 +66,7 @@ class AuthRepositoryImpl implements AuthRepository {
         email: email,
         challenge: challenge,
         message: loginFailure.message,
+        serverMessage: loginFailure.serverMessage,
       );
     } on Object {
       // Already verified (so: suspended), throttled or offline. The login

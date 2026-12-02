@@ -10,6 +10,7 @@ Test logic that can break, nothing else. This file is the only place that says w
 ## When to write tests
 - Only when the change adds or changes logic (a BLoC handler, repository mapping, parsing fallback, validator, formatter).
 - UI-only, copy, styling, layout, routing, DI and refactor-only changes add no tests; just keep existing tests passing.
+- A new screen or a redesign gets no widget test unless it is a form.
 - Budget: a change rarely needs more than 4 new cases. Past 6, you are over-testing: cut back.
 - Fix tests your change breaks; do not add cases to a file just because you touched its code.
 

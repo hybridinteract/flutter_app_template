@@ -58,7 +58,8 @@ Create a new feature module called "[Feature Name]" following the project's arch
 - `flutter analyze --fatal-infos` reports 0 issues and `tool/check_architecture.dart` reports 0 violations.
 - All tests pass, including the new ones.
 - Generated files (`*.g.dart`) are up to date.
-- No hardcoded URLs, strings, or duplicate widgets.
+- No hardcoded URLs, strings, sizes, or duplicate widgets.
+- If the project has a reference (web app, Figma, spec): the reference-vs-app table from `.claude/rules/views.md` ("Design and reference parity").
 - End with a short summary listing files created, files modified, and any assumptions you made.
 ```
 

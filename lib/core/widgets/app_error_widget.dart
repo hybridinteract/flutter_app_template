@@ -62,7 +62,7 @@ class AppErrorWidget extends StatelessWidget {
               AppButton(
                 text: retryText ?? l10n.commonTryAgain,
                 onPressed: onRetry,
-                width: 160,
+                width: AppDimensions.stateActionButtonWidth,
               ),
             ],
           ],
